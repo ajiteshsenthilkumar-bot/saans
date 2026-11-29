@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saans — Join the Waitlist</title>
+<meta name="description" content="Saans: breathe as you should. Coming soon. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07161a;          /* deep midnight teal */
+    --bg-2: #0c2428;
+    --ivory: #f3ece0;
+    --mist: #a9bcb8;        /* soft sage-grey for secondary text */
+    --gold: #c8a86b;        /* champagne brass */
+    --gold-hi: #e6cf9c;
+    --glass: rgba(10, 32, 36, 0.55);
+    --line: rgba(200, 168, 107, 0.35);
+    --field: rgba(243, 236, 224, 0.06);
+    --field-line: rgba(243, 236, 224, 0.22);
+    --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    --sans: Jost, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { color-scheme: dark; }
+  body {
+    background: var(--bg); color: var(--ivory); font-family: var(--sans); font-weight: 300;
+    min-height: 100vh; overflow-x: hidden;
+  }
+
+  /* top bar */
+  .top { text-align: center; padding: 30px 16px 6px; }
+  .mark { font-family: var(--serif); font-size: 34px; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; color: var(--ivory); }
+  .mark i { color: var(--gold); font-style: normal; }
+  .tag { font-size: 11px; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
+
+  /* marquee */
+  .band { overflow: hidden; white-space: nowrap; margin-top: 26px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .track { display: inline-flex; animation: slide 38s linear infinite; }
+  .track span {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(40px, 8vw, 96px); line-height: 1.1; color: var(--ivory);
+    padding-right: .5em;
+  }
+  .track em { color: var(--gold); font-style: italic; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* stage with soft aurora glow */
+  .stage { position: relative; padding: 64px 16px 80px; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, var(--bg-2), var(--bg) 70%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
+  .g1 { width: 46vw; height: 46vw; min-width: 280px; min-height: 280px; background: #0f6b63; left: -8vw; top: -6vw; }
+  .g2 { width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; background: #8a6d36; right: -8vw; top: 12vw; opacity: .35; animation-delay: -6s; }
+  .g3 { width: 40vw; height: 40vw; min-width: 240px; min-height: 240px; background: #164a56; left: 30vw; bottom: -14vw; animation-delay: -10s; }
+  @keyframes drift { to { transform: translate(5vw, 3vw) scale(1.1); } }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: soft-light; pointer-events: none; }
+
+  .card {
+    position: relative; z-index: 1; max-width: 740px; margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px);
+    border-radius: 6px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin-bottom: 14px; }
+  h1 em { font-style: italic; color: var(--gold-hi); }
+  .sub { font-size: 16px; color: var(--mist); margin-bottom: 34px; line-height: 1.6; max-width: 52ch; }
+  .rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin-bottom: 30px; opacity: .6; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 9px; color: var(--mist); font-weight: 400; }
+  label small { text-transform: none; letter-spacing: .02em; opacity: .75; font-size: 12px; }
+  input[type=text], input[type=tel], input[type=email], textarea {
+    width: 100%; padding: 14px 2px; font: inherit; font-size: 17px; font-weight: 300; color: var(--ivory);
+    background: transparent; border: 0; border-bottom: 1px solid var(--field-line); border-radius: 0; outline: none;
+    transition: border-color .2s;
+  }
+  textarea { min-height: 96px; resize: vertical; background: var(--field); padding: 14px; border: 1px solid var(--field-line); border-radius: 4px; }
+  input::placeholder, textarea::placeholder { color: rgba(243,236,224,.35); }
+  input:focus-visible, textarea:focus-visible { border-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
+  textarea:focus-visible { box-shadow: 0 0 0 1px var(--gold); }
+
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--mist); margin: 26px 0 0; font-weight: 300; line-height: 1.5; }
+  .consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold); flex: none; }
+
+  .btn {
+    margin-top: 30px; width: 100%; padding: 19px 20px; border: 0; border-radius: 2px; cursor: pointer;
+    background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, #b08d4f);
+    color: #1a1407; font: 500 13px var(--sans); letter-spacing: .32em; text-transform: uppercase;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(200,168,107,.28); filter: brightness(1.05); }
+  .btn:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+  .btn:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
+
+  .msg { margin-top: 16px; font-size: 14px; min-height: 22px; color: var(--mist); }
+  .msg.err { color: #f0b4a8; }
+  .done { text-align: center; padding: 30px 0; }
+  .done h2 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(40px, 8vw, 64px); line-height: 1; color: var(--gold-hi); margin-bottom: 16px; }
+  .done p { font-size: 18px; color: var(--mist); }
+  .hp { position: absolute; left: -9999px; }
+  .foot { text-align: center; font-size: 12px; letter-spacing: .08em; color: var(--mist); opacity: .75; margin-top: 30px; position: relative; z-index: 1; padding: 0 16px; }
+
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .mark { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .track, .glow { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="mark">Saans<i>.</i></div>
+  <div class="tag">Breathe as you should</div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>is it a breath? <em>is it a pause?</em> is it a reset? &nbsp;·&nbsp; coming soon &nbsp;·&nbsp;</span>
+    <span>is it a breath? <em>is it a pause?</em> is it a reset? &nbsp;·&nbsp; coming soon &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <svg class="grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+
+  <section class="card" id="card">
+    <div class="eyebrow">The waitlist</div>
+    <h1>What do you want from your <em>next breath?</em></h1>
+    <p class="sub">Saans is on its way. The first people on the list hear first, and help shape what we make.</p>
+    <div class="rule"></div>
+
+    <form id="form" novalidate>
+      <div class="row">
+        <div><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+        <div><label for="phone">Number</label><input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required></div>
+        <div><label for="city">City</label><input id="city" name="city" type="text" placeholder="Your city" autocomplete="address-level2" required></div>
+        <div class="full"><label for="socials">Socials <small>(optional)</small></label><input id="socials" name="socials" type="text" placeholder="@yourhandle"></div>
+        <div class="full"><label for="wish">Your answer <small>(optional)</small></label><textarea id="wish" name="wish" placeholder="Tell us anything. No wrong answers."></textarea></div>
+      </div>
+
+      <div class="hp"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <label class="consent" for="consent">
+        <input id="consent" name="consent" type="checkbox" required>
+        <span>I agree to be contacted about Saans by phone, email or WhatsApp. I can opt out any time.</span>
+      </label>
+
+      <button class="btn" id="submit" type="submit">Join the waitlist</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <p class="foot">Saans is not available for sale yet. Nothing here is medical advice.</p>
+</main>
+
+<script>
+  // ---- SETUP: paste your form endpoint here (e.g. a Formspree URL or a Google Apps Script web-app URL).
+  // Until you do, signups are only saved in this browser so you can test the flow.
+  const ENDPOINT = "";
+
+  const form = document.getElementById("form");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("submit");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    const d = Object.fromEntries(new FormData(form));
+    if (d.website) return; // bot trap
+    // Safety: on a live site with no signup endpoint, never show a fake "You're in".
+    const isLocal = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+    if (!ENDPOINT && !isLocal) return fail("The waitlist opens very soon. Please check back shortly.");
+
+    const phone = (d.phone || "").replace(/[\s\-()]/g, "");
+    if (!d.name.trim() || !d.city.trim()) return fail("Please fill in your name and city.");
+    if (!/^\S+@\S+\.\S+$/.test(d.email)) return fail("That email doesn't look right.");
+    if (!/^(\+?91)?[6-9]\d{9}$/.test(phone)) return fail("Enter a valid 10-digit Indian mobile number.");
+    if (!form.consent.checked) return fail("Please tick the box so we can contact you.");
+
+    const payload = {
+      type: "waitlist",
+      name: d.name.trim(), phone, email: d.email.trim(), city: d.city.trim(),
+      socials: (d.socials || "").trim(), wish: (d.wish || "").trim(),
+      source: new URLSearchParams(location.search).get("utm_source") || "direct",
+      at: new Date().toISOString()
+    };
+
+    btn.disabled = true; btn.textContent = "Joining…";
+    try {
+      if (ENDPOINT) {
+        if (ENDPOINT.includes("script.google.com")) {
+          // Google Apps Script: plain-text body + no-cors avoids the browser preflight block
+          await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        } else {
+          const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
+          if (!r.ok) throw new Error("bad status");
+        }
+      } else {
+        try {
+          const list = JSON.parse(localStorage.getItem("saans_waitlist") || "[]");
+          list.push(payload);
+          localStorage.setItem("saans_waitlist", JSON.stringify(list));
+        } catch (_) {}
+      }
+      document.getElementById("card").innerHTML =
+        '<div class="done"><h2>You\'re in.</h2><p>Take a breath, ' + escapeHtml(payload.name.split(" ")[0]) + '. We\'ll be in touch soon.</p></div>';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Join the waitlist";
+      fail("Something went wrong. Please try again.");
+    }
+  });
+
+  function fail(t) { msg.className = "msg err"; msg.textContent = t; }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+</script>
+</body>
+</html>
